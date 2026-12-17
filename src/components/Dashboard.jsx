@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react'
 import Sidebar from './Sidebar'
 import TopBar from './TopBar'
 import StatBar from './StatBar'
@@ -49,6 +50,8 @@ function Overview() {
 
 export default function Dashboard() {
   const { state } = useIncidentEngine()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
 
   function renderPanel() {
     switch (state.activePanel) {
@@ -77,9 +80,9 @@ export default function Dashboard() {
 
   return (
     <div className="flex h-screen bg-void">
-      <Sidebar />
+      <Sidebar mobileOpen={menuOpen} onClose={closeMenu} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar />
+        <TopBar onMenuClick={() => setMenuOpen(true)} />
         <main key={state.caseId} className="flex-1 overflow-y-auto p-4">{renderPanel()}</main>
       </div>
       <Toasts />
